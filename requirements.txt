@@ -1,0 +1,70 @@
+Project Requirements and Setup
+
+1) Prerequisites
+- Node.js: >= 18.17.0 (recommended 20.x LTS)
+- Package manager: pnpm >= 8 (recommended) or npm >= 10
+- Git (optional, for version control)
+
+2) Tech Stack
+- Next.js (App Router) + TypeScript
+- Tailwind CSS + PostCSS + Autoprefixer
+- shadcn/ui components
+- AOS (Animate On Scroll)
+- Vercel Analytics
+
+3) Install Dependencies
+Using pnpm (recommended):
+  pnpm install
+
+Using npm:
+  npm install
+
+4) Development
+Using pnpm:
+  pnpm dev
+
+Using npm:
+  npm run dev
+
+- Local dev server defaults to http://localhost:3000
+
+5) Build & Start (Production)
+Using pnpm:
+  pnpm build
+  pnpm start
+
+Using npm:
+  npm run build
+  npm start
+
+6) Lint
+Using pnpm:
+  pnpm lint
+
+Using npm:
+  npm run lint
+
+7) Environment Variables
+- None required for local development at this time.
+- If adding external services (APIs, analytics beyond Vercel, etc.), create a .env.local file and follow Next.js env var conventions (NEXT_PUBLIC_* for client-side).
+
+8) Assets & Styling Notes
+- Global styles: app/globals.css and styles/globals.css (Tailwind base, components, utilities).
+- Fonts: @hackclub/theme/fonts/reg-bold.css included in app/layout.tsx.
+- Public assets: public/ (icons, images, etc.).
+
+9) Project Structure (high level)
+- app/           Next.js App Router pages and layout
+- components/    Reusable UI components (includes footer, ui/ library components)
+- hooks/         Custom React hooks
+- lib/           Utility functions
+- public/        Static assets served at root path
+- styles/        Additional global styles
+
+10) Deployment
+- Recommended: Vercel (zero-config for Next.js)
+- Ensure Node version on host matches prerequisites.
+
+11) Notes
+- This repository uses Tailwind and shadcn/ui; if you add new components, ensure classes are included in Tailwind content paths (tailwind config is typically managed by Next.js + postcss.config.mjs).
+- If you switch to next/image for external images, add allowed domains to next.config.mjs.
